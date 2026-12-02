@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Librería Jacaranda - Sistema de Lectura</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ENCABEZADO Y MENÚ -->
+<header id="encabezado-principal">
+    <img src="logo_jacaranda.PNG" alt="Logotipo Librería Jacaranda" class="logo-header" />
+    <div class="header-texto">
+        <h1>Librería Jacaranda</h1>
+        <h2>Las mejores obras de la literatura clásica y contemporánea</h2>
+    </div>
+    <nav class="nav-header">
+        <a class="boton-menu" onclick="mostrarVista('inicio')">Inicio</a>
+        <a class="boton-menu" onclick="mostrarVista('catalogo')">Catálogo</a>
+        <a class="boton-menu" onclick="verCarrito(true)">Mi Carrito <span id="contador-carrito" hidden>0</span></a>
+    </nav>
+</header>
+
+<!-- SECCIÓN DE INICIO -->
+<main id="seccion-inicio" class="vista-activa">
+    <div class="tarjeta-bienvenida">
+        <h1 class="titulo-bienvenida">Bienvenido al Sistema de Lectura Jacaranda</h1>
+        <p class="texto-bienvenida">
+            Explora nuestro catálogo digital, gestiona compras en línea, consulta disponibilidad de inventario y administra préstamos de libros.
+        </p>
+        <button class="btn-morado-grande" onclick="mostrarVista('catalogo')">🔍 Ver Catálogo de Libros</button>
+    </div>
+
+    <div class="contenedor-modulos">
+        <div class="tarjeta-modulo">
+            <div class="icono-modulo">📋</div>
+            <h3>Catálogo e Inventario</h3>
+            <p>Consulta de existencias en tiempo real y filtrado por autor, género o título.</p>
+        </div>
+        <div class="tarjeta-modulo">
+            <div class="icono-modulo">🛒</div>
+            <h3>Compras y Envíos</h3>
+            <p>Procesamiento de órdenes de compra con emisión de comprobante digital.</p>
+        </div>
+    </div>
+</main>
+
+<!-- SECCIÓN DE CATÁLOGO -->
+<section id="seccion-catalogo" class="vista-oculta">
+    <article class="articulo-info">
+        <h3>¡Descubre tu próxima lectura favorita!</h3>
+        <p>En <strong>Librería Jacaranda</strong> seleccionamos cuidadosamente las novelas que han marcado la historia. Desde el realismo mágico hasta la ciencia ficción distópica, tenemos una obra esperando por ti.</p>
+        <p>Explora nuestro catálogo. <mark>¡Todos nuestros libros físicos incluyen envío gratis!</mark></p>
+    </article>
+
+    <article>
+        <div class="etiqueta-oferta"><p>¡MÁS VENDIDO!</p></div>
+        <h3>1. El Principito (Antoine de Saint-Exupéry)</h3>
+        <p>
+            <img src="principito.JPG" alt="Libro El Principito" class="img-producto" />
+            Una de las obras literarias más importantes de la historia. Esta edición de pasta dura incluye las acuarelas originales del autor.
+        </p>
+        <p><span class="precio-nuevo">$ 320.00 MXN</span></p>
+        <div class="acciones-compra">
+            <input type="number" class="input-cantidad" value="1" min="1">
+            <button class="boton-agregar-carrito btn-rojo" onclick="agregar(this, 'El Principito', 320)">Agregar al Carrito</button>
+        </div>
+    </article>
+
+    <article>
+        <h3>2. 1984 (George Orwell)</h3>
+        <p>
+            <img src="1984.JPG" alt="Libro de 1984" class="img-producto" />
+            La novela distópica por excelencia. Descubre el oscuro mundo de Oceanía, donde el Gran Hermano todo lo ve y el libre pensamiento es el mayor de los crímenes.
+        </p>
+        <p><span class="precio-nuevo">$ 450.00 MXN</span></p>
+        <div class="acciones-compra">
+            <input type="number" class="input-cantidad" value="1" min="1">
+            <button class="boton-agregar-carrito" onclick="agregar(this, '1984', 450)">Agregar al Carrito</button>
+        </div>
+    </article>
+
+    <article>
+        <h3>3. Cien años de soledad (Gabriel García Márquez)</h3>
+        <p>
+            <img src="cien_anos.JPG" alt="Libro Cien años de soledad" class="img-producto" />
+            El máximo exponente del realismo mágico. Acompaña a la familia Buendía a lo largo de siete generaciones en el mítico pueblo de Macondo.
+        </p>
+        <p><span class="precio-nuevo">$ 580.00 MXN</span></p>
+        <div class="acciones-compra">
+            <input type="number" class="input-cantidad" value="1" min="1">
+            <button class="boton-agregar-carrito" onclick="agregar(this, 'Cien años de soledad', 580)">Agregar al Carrito</button>
+        </div>
+    </article>
+
+    <article>
+        <h3>4. Los juegos del hambre (Suzanne Collins)</h3>
+        <p>
+            <img src="juegos_hambre.WEBP" alt="Libro Los juegos del hambre" class="img-producto" />
+            En las ruinas de un lugar que alguna vez fue América del Norte se encuentra Panem. Cada año, el Capitolio obliga a sus distritos a enviar tributos a luchar a muerte en directo.
+        </p>
+        <p><span class="precio-nuevo">$ 380.00 MXN</span></p>
+        <div class="acciones-compra">
+            <input type="number" class="input-cantidad" value="1" min="1">
+            <button class="boton-agregar-carrito" onclick="agregar(this, 'Los juegos del hambre', 380)">Agregar al Carrito</button>
+        </div>
+    </article>
+
+    <article>
+        <h3>5. Don Quijote de la Mancha (Miguel de Cervantes)</h3>
+        <p>
+            <img src="quijote.JPG" alt="Libro Don Quijote" class="img-producto" />
+            La obra cumbre de la literatura hispana. Las aventuras del ingenioso hidalgo que perdió la cabeza leyendo libros de caballerías y salió en busca de aventuras.
+        </p>
+        <p><span class="precio-nuevo">$ 650.00 MXN</span></p>
+        <div class="acciones-compra">
+            <input type="number" class="input-cantidad" value="1" min="1">
+            <button class="boton-agregar-carrito" onclick="agregar(this, 'Don Quijote de la Mancha', 650)">Agregar al Carrito</button>
+        </div>
+    </article>
+
+    <article>
+        <h3>6. Orgullo y Prejuicio (Jane Austen)</h3>
+        <p>
+            <img src="orgullo.JPG" alt="Libro Orgullo y Prejuicio" class="img-producto" />
+            Un clásico sobre las complejidades del amor, la clase social y los malentendidos. Sigue la fascinante relación entre Elizabeth Bennet y el distante señor Darcy.
+        </p>
+        <p><span class="precio-nuevo">$ 290.00 MXN</span></p>
+        <div class="acciones-compra">
+            <input type="number" class="input-cantidad" value="1" min="1">
+            <button class="boton-agregar-carrito" onclick="agregar(this, 'Orgullo y Prejuicio', 290)">Agregar al Carrito</button>
+        </div>
+    </article>
+</section>
+
+<!-- CARRITO LATERAL -->
+<aside id="carrito-lateral">
+    <button id="btn-cerrar-carrito" onclick="verCarrito(false)">&times;</button>
+    <h3>Mi Carrito</h3>
+
+    <div id="items-carrito"></div>
+
+    <div id="carrito-vacio">
+        <img src="https://cdn-icons-png.flaticon.com/512/833/833314.png" alt="Carrito Vacío" width="60" />
+        <p>No hay productos agregados.</p>
+    </div>
+
+    <p class="total">Total: <strong id="total-carrito">$ 0.00</strong></p>
+    <button id="btn-comprar-final" onclick="pagar()" hidden>Proceder al Pago</button>
+</aside>
+
+<!-- NOTIFICACIÓN (verde = éxito, roja = error) -->
+<div id="mensaje" class="toast-mensaje"></div>
+
+<!-- TICKET -->
+<div id="ticket">
+    <h3>Librería Jacaranda</h3>
+    <div id="ticket-detalle"></div>
+    <p><strong id="ticket-total"></strong></p>
+    <p>¡Gracias por tu compra!</p>
+    <button onclick="verTicket(false)">Cerrar</button>
+</div>
+
+<!-- PIE DE PÁGINA -->
+<footer>
+    <p>
+        <strong>Librería Jacaranda © 2026</strong><br/>
+        Ciudad de México, México. <br/>
+        <a href="mailto:david41134l@gmail.com?subject=Mensaje%20de%20prueba&body=hola%20correo%20enviado">david41134l@gmail.com</a>
+    </p>
+    <div class="mapa">
+        <a href="https://www.google.com/maps/search/?api=1&query=UPIICSA" target="_blank">
+            <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=220&h=110&fit=crop" alt="Mapa UPIICSA" />
+        </a>
+        <p>📍 Ver ubicación en Google Maps (UPIICSA)</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
